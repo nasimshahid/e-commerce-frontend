@@ -1,4 +1,5 @@
 import React from 'react'
+import { useNavigate } from 'react-router-dom'
 
 const Login = () => {
 
@@ -18,6 +19,7 @@ const Login = () => {
     const { name, value } = e.target
     setFormData(prev => ({ ...prev, [name]: value }))
   }
+const navigate =useNavigate()
 
   return (
     // 🔥 Full screen center wrapper
@@ -100,10 +102,10 @@ const Login = () => {
         </button>
 
         <p 
-          onClick={() => setState(prev => prev === "login" ? "register" : "login")} 
+          onClick={()=>navigate("/register")}
           className="text-gray-500 text-sm mt-5 cursor-pointer"
         >
-          {state === "login" ? "Don't have an account?" : "Already have an account?"} 
+        Already have an account
           <span className="text-indigo-500 ml-1 hover:underline">Click here</span>
         </p>
 

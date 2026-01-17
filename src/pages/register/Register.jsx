@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 const Register = () => {
 
@@ -13,7 +14,7 @@ const Register = () => {
 
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
-
+const navigate=useNavigate()
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
@@ -22,19 +23,7 @@ const Register = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 console.log(formData);
-    try {
-      setLoading(true);
 
-      const res = await axios.post("http://localhost:4000/signup",  formData)
-console.log(res);
-      setMessage(res.data.message);
-      window.location.href = `/verify-email?email=${formData.email}`;
-
-    } catch (error) {
-      setMessage(error.response?.data?.message || "Register failed");
-    } finally {
-      setLoading(false);
-    }
   };
 
   return (
@@ -140,9 +129,9 @@ console.log(res);
           {loading ? "Please wait..." : "Register"}
         </button>
 
-        <p className="text-gray-500 text-sm mt-5">
+        <p className="text-gray-500 text-sm mt-5"  onClick={()=>navigate("/")}>
           Already have an account?
-          <a href="/login" className="text-indigo-500 ml-1 hover:underline">
+          <a className="text-indigo-500 ml-1 hover:underline">
             Login
           </a>
         </p>
