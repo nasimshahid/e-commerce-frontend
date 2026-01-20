@@ -9,7 +9,7 @@ import {BrowserRouter, Route, Routes} from "react-router-dom"
 function App() {
   return (
     <>
-{/* <ToastContainer/> */}
+<ToastContainer/>
 <BrowserRouter>
 <Routes>
 <Route path="/register" element={<Register/>}/>
